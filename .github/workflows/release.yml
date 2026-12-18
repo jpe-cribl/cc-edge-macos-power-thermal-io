@@ -1,0 +1,15 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+
+permissions: {}
+
+jobs:
+  release:
+    if: github.event.repository.is_template == false
+    uses: jpe-cribl/.github/.github/workflows/cribl-pack-tag.yml@v0
+    permissions:
+      contents: write
