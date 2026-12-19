@@ -3,11 +3,18 @@ streamtags: []
 groups: {}
 asyncFuncTimeout: 1000
 description: >-
-  Sets index and sourcetype on a macmon sample from the exec source, flattens
-  its temperature, memory, and GPU fields, and publishes them as metrics.
+  Sets the event index and defaults sourcetype to datatype for macmon events,
+  flattens temperature, memory, and GPU fields, and publishes them as metrics.
   Performance sampling, so the index is mac_perf.
 functions:
+  - id: comment
+    description: Documents the macmon pipeline's datatype, sourcetype, and index behavior.
+    filter: "true"
+    disabled: false
+    conf:
+      comment: Macmon events retain or default sourcetype from datatype and use the mac_perf index.
   - id: eval
+    description: Sets the mac_perf index and defaults sourcetype to datatype for macmon events.
     filter: "true"
     disabled: false
     conf:
@@ -15,8 +22,9 @@ functions:
         - name: index
           value: "'mac_perf'"
         - name: sourcetype
-          value: "'macos:perf:macmon'"
+          value: sourcetype || datatype
   - id: eval
+    description: Flattens nested macmon temperature, memory, and GPU values for metric publishing.
     filter: "true"
     disabled: false
     conf:
@@ -39,6 +47,7 @@ functions:
         - name: gpu_scaled_ratio
           value: "gpu_usage && gpu_usage[1]"
   - id: publish_metrics
+    description: Publishes macmon performance fields as gauge metrics with host dimensions.
     filter: "true"
     disabled: false
     conf:

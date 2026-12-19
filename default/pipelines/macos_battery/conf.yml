@@ -3,11 +3,18 @@ streamtags: []
 groups: {}
 asyncFuncTimeout: 1000
 description: >-
-  Sets index and sourcetype on a macOS battery sample from the exec source,
+  Sets the event index and defaults sourcetype to datatype for battery events,
   derives battery health percent from max and design capacity, and flags
   health below 80 percent. Event telemetry, so the index is os.
 functions:
+  - id: comment
+    description: Documents the battery pipeline's datatype, sourcetype, and index behavior.
+    filter: "true"
+    disabled: false
+    conf:
+      comment: Battery events retain or default sourcetype from datatype and use the os index.
   - id: eval
+    description: Sets the os index and defaults sourcetype to datatype for battery events.
     filter: "true"
     disabled: false
     conf:
@@ -15,8 +22,9 @@ functions:
         - name: index
           value: "'os'"
         - name: sourcetype
-          value: "'macos:power:battery'"
+          value: sourcetype || datatype
   - id: eval
+    description: Derives battery health percent from maximum and design capacity.
     filter: "true"
     disabled: false
     conf:
@@ -24,6 +32,7 @@ functions:
         - name: battery_health_percent
           value: "design_capacity > 0 ? Math.round(max_capacity / design_capacity * 1000) / 10 : undefined"
   - id: eval
+    description: Flags battery events below 80 percent health with anomaly fields.
     filter: "true"
     disabled: false
     conf:

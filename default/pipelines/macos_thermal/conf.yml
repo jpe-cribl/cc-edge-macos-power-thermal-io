@@ -3,10 +3,17 @@ streamtags: []
 groups: {}
 asyncFuncTimeout: 1000
 description: >-
-  Sets index and sourcetype on a macOS thermal pressure sample (pmset -g therm)
-  from the exec source. Event telemetry, so the index is os.
+  Sets the event index and defaults sourcetype to datatype for macOS thermal
+  pressure events (pmset -g therm). Event telemetry, so the index is os.
 functions:
+  - id: comment
+    description: Documents the thermal pipeline's datatype, sourcetype, and index behavior.
+    filter: "true"
+    disabled: false
+    conf:
+      comment: Thermal events retain or default sourcetype from datatype and use the os index.
   - id: eval
+    description: Sets the os index and defaults sourcetype to datatype for thermal events.
     filter: "true"
     disabled: false
     conf:
@@ -14,4 +21,4 @@ functions:
         - name: index
           value: "'os'"
         - name: sourcetype
-          value: "'macos:system:thermal'"
+          value: sourcetype || datatype

@@ -10,7 +10,7 @@ routes:
     description: "macOS powermetrics sample from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: "__inputId=='exec:in_macos_powermetrics'"
+    filter: "datatype=='macos_powermetrics'"
     clones: []
     output: __group
   - id: macos-wired-memory
@@ -21,7 +21,7 @@ routes:
     description: "macOS wired memory against the GPU wired ceiling, from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: "__inputId=='exec:in_macos_wired_memory'"
+    filter: "datatype=='macos_wired_memory'"
     clones: []
     output: __group
   - id: macos-thermal
@@ -32,7 +32,7 @@ routes:
     description: "macOS thermal pressure levels (pmset -g therm) from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: "__inputId=='exec:in_macos_thermal'"
+    filter: "datatype=='macos_thermal'"
     clones: []
     output: __group
   - id: macos-battery
@@ -43,7 +43,7 @@ routes:
     description: "macOS battery state, charge, cycle count, and capacity (pmset and ioreg) from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: "__inputId=='exec:in_macos_battery'"
+    filter: "datatype=='macos_battery'"
     clones: []
     output: __group
   - id: macos-macmon
@@ -54,7 +54,7 @@ routes:
     description: "macmon GPU frequency and utilization, per-rail power, temperatures, and RAM from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: "__inputId=='exec:in_macos_macmon'"
+    filter: "datatype=='macos_macmon'"
     clones: []
     output: __group
   - id: default

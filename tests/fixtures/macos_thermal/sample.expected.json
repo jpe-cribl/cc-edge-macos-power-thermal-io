@@ -1,6 +1,7 @@
 [
   {
     "index": "os",
-    "sourcetype": "macos:system:thermal"
+    "datatype": "macos_thermal",
+    "sourcetype": "macos_thermal"
   }
 ]

@@ -1,7 +1,8 @@
 [
   {
     "index": "os",
-    "sourcetype": "macos:power:battery",
+    "datatype": "macos_battery",
+    "sourcetype": "macos_battery",
     "battery_health_percent": 86.6
   }
 ]
