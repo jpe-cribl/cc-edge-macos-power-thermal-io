@@ -1,10 +1,10 @@
 {
-  "name": "cc-edge-macos-power-thermal-io",
+  "name": "visicore-edge-the-mac-pack-power-io",
   "version": "0.2.0",
   "minLogStreamVersion": "4.16.0",
-  "author": "jpe-cribl",
+  "author": "VisiCore Tech - CriblPacks@VisiCoreTech.com",
   "description": "Cribl Edge pack for macOS powermetrics sampling, wired memory against the GPU wired ceiling, and thermal pressure levels.",
-  "displayName": "macOS Power, Wired Memory and Thermal for Edge",
+  "displayName": "VisiCore - The Mac Pack Extension (Power)",
   "tags": {
     "streamtags": [
       "macos",

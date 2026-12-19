@@ -1,4 +1,4 @@
-# cc-edge-macos-power-thermal-io
+# visicore-edge-the-mac-pack-power-io
 
 Cribl Edge pack for macOS power, battery, macmon, wired memory, and thermal
 telemetry. It holds five pipelines and the exec command text for their five
@@ -6,13 +6,16 @@ exec sources.
 
 ## Installation
 
-Build the `.crbl` archive from a checkout:
+Build the `.crbl` archive from a checkout with the shared build script in
+`jpe-cribl/.github`, the same script the release workflow and the shared pack
+test harness use:
 
 ```sh
-REPO_NAME=cc-edge-macos-power-thermal-io TAG_NAME=v0.1.0 ./scripts/build-crbl.sh
+git clone --depth 1 --branch v0 https://github.com/jpe-cribl/.github.git .gh-shared
+REPO_NAME=visicore-edge-the-mac-pack-power-io TAG_NAME=v0.2.0 bash .gh-shared/scripts/build-crbl.sh
 ```
 
-The script writes `/tmp/cc-edge-macos-power-thermal-io-v0.1.0.crbl`. Upload the
+The script writes `/tmp/visicore-edge-the-mac-pack-power-io-v0.2.0.crbl`. Upload the
 archive to Cribl Edge as a pack, from the Cribl UI or the packs API.
 
 ## Usage
