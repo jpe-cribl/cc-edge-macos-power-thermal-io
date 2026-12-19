@@ -1,6 +1,7 @@
 [
   {
     "index": "mac_perf",
-    "sourcetype": "macos:perf:powermetrics"
+    "datatype": "macos_powermetrics",
+    "sourcetype": "macos_powermetrics"
   }
 ]

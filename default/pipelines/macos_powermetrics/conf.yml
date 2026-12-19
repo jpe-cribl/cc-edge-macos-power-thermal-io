@@ -3,10 +3,17 @@ streamtags: []
 groups: {}
 asyncFuncTimeout: 1000
 description: >-
-  Sets index and sourcetype on a macOS powermetrics sample from the exec source.
+  Sets the event index and defaults sourcetype to datatype for powermetrics events.
   Performance sampling, so the index is mac_perf.
 functions:
+  - id: comment
+    description: Documents the powermetrics pipeline's datatype, sourcetype, and index behavior.
+    filter: "true"
+    disabled: false
+    conf:
+      comment: Powermetrics events retain or default sourcetype from datatype and use the mac_perf index.
   - id: eval
+    description: Sets the mac_perf index and defaults sourcetype to datatype for powermetrics events.
     filter: "true"
     disabled: false
     conf:
@@ -14,4 +21,4 @@ functions:
         - name: index
           value: "'mac_perf'"
         - name: sourcetype
-          value: "'macos:perf:powermetrics'"
+          value: sourcetype || datatype

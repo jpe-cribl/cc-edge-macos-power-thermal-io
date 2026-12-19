@@ -24,18 +24,18 @@ Each exec source in the Edge deployment connects to one pipeline by pipeline
 id. The pack's routes match a source by `__inputId`, using the input ids below.
 
 - `macos_powermetrics`: exec input `exec:in_macos_powermetrics`, index
-  `mac_perf`, sourcetype `macos:perf:powermetrics`. One powermetrics sample as
+  `mac_perf`, datatype `macos_powermetrics`. One powermetrics sample as
   JSON.
 - `macos_wired_memory`: exec input `exec:in_macos_wired_memory`, index
-  `mac_perf`, sourcetype `macos:perf:wired_memory`. Wired bytes, the GPU wired
+  `mac_perf`, datatype `macos_wired_memory`. Wired bytes, the GPU wired
   ceiling, and the wired ratio.
-- `macos_thermal`: exec input `exec:in_macos_thermal`, index `os`, sourcetype
-  `macos:system:thermal`. The output of `pmset -g therm`.
-- `macos_battery`: exec input `exec:in_macos_battery`, index `os`, sourcetype
-  `macos:power:battery`. Battery state, charge, cycle count, capacity, and
+- `macos_thermal`: exec input `exec:in_macos_thermal`, index `os`, datatype
+  `macos_thermal`. The output of `pmset -g therm`.
+- `macos_battery`: exec input `exec:in_macos_battery`, index `os`, datatype
+  `macos_battery`. Battery state, charge, cycle count, capacity, and
   temperature from pmset and ioreg, plus the derived battery health percent.
 - `macos_macmon`: exec input `exec:in_macos_macmon`, index `mac_perf`,
-  sourcetype `macos:perf:macmon`. GPU frequency and utilization, per-rail
+  datatype `macos_macmon`. GPU frequency and utilization, per-rail
   power, temperatures, and RAM, published as metrics.
 
 Each pipeline sets its own constant `index` and `sourcetype`. The battery

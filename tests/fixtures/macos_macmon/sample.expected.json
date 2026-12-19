@@ -1,7 +1,8 @@
 [
   {
     "index": "mac_perf",
-    "sourcetype": "macos:perf:macmon",
+    "datatype": "macos_macmon",
+    "sourcetype": "macos_macmon",
     "cpu_temp_celsius": 42.1,
     "gpu_temp_celsius": 38.4,
     "ram_used_bytes": 51539607552,
