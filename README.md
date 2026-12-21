@@ -72,6 +72,8 @@ The commands read `pmset` and `ioreg` and need no extra macOS permissions.
 ## Known limitations
 
 - Macs without a battery report zeros in the battery fields.
+- macOS 27 does not report the battery temperature, so `temperature` is 0.
+- `battery_health_percent` can differ a little from System Settings.
 
 ## Upgrades
 
@@ -97,8 +99,9 @@ Full notes are in the [changelog][changelog].
 
 ## Sample events
 
-The Pack ships one sample file for each Pipeline, captured on a reference
-Mac. Every event is dated 2026-12-31.
+The Pack ships one sample file for each Pipeline. Each event is a capture
+from its Source on a reference Mac, before any Pipeline. Only the host name,
+dates, and the `__metadata` field were changed.
 
 ## Author
 
