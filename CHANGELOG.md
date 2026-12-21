@@ -11,6 +11,7 @@ Release history for this pack. Newest first.
   and macmon in the GPU extension reports the same power rails.
 - OCSF 1.10.0 `metadata` and `device.os` fields on every event.
 - The index comes from the `vct_index_health` Pack variable, default `os`.
+- Battery health works on Apple silicon and macOS 27, and needs no event breaker.
 - Real sample events for each Pipeline, and the Apache 2.0 license.
 
 ## v0.2.0

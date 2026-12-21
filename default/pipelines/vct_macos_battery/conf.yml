@@ -13,6 +13,14 @@ functions:
     disabled: false
     conf:
       comment: Battery events retain or default sourcetype from datatype and use the vct_index_health index.
+  - id: serde
+    description: Reads the fields from the battery JSON in _raw.
+    filter: "true"
+    disabled: false
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
   - id: eval
     description: Sets the health index, defaults sourcetype to datatype, and adds OCSF 1.10.0 metadata for battery events.
     filter: "true"
