@@ -4,6 +4,8 @@ Release history for this pack. Newest first.
 
 ## v0.3.0
 
+- Pipelines are `vct_macos_battery` and `vct_macos_thermal`; suggested Exec
+  Source IDs are `vct_in_macos_battery` and `vct_in_macos_thermal`.
 - macmon and wired memory moved to the GPU extension.
 - powermetrics removed: its events were too large for Cribl Edge to keep whole,
   and macmon in the GPU extension reports the same power rails.

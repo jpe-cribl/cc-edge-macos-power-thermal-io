@@ -2,22 +2,22 @@ id: default
 groups: {}
 comments: []
 routes:
-  - id: macos-thermal
-    name: macOS thermal pressure (exec source)
+  - id: vct_macos_thermal
+    name: vct_macos_thermal
     final: true
     disabled: false
-    pipeline: macos_thermal
+    pipeline: vct_macos_thermal
     description: "macOS thermal pressure levels (pmset -g therm) from the exec source"
     enableOutputExpression: false
     targetContext: group
     filter: "datatype=='macos_thermal'"
     clones: []
     output: __group
-  - id: macos-battery
-    name: macOS battery (exec source)
+  - id: vct_macos_battery
+    name: vct_macos_battery
     final: true
     disabled: false
-    pipeline: macos_battery
+    pipeline: vct_macos_battery
     description: "macOS battery state, charge, cycle count, and capacity (pmset and ioreg) from the exec source"
     enableOutputExpression: false
     targetContext: group

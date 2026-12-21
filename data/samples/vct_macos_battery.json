@@ -2,61 +2,61 @@
   {
     "_time": 1798718400.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718460.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718520.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718580.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718640.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718700.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718760.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718820.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718880.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   },
   {
     "_time": 1798718940.0,
     "datatype": "macos_battery",
-    "__inputId": "exec:in_macos_battery",
+    "__inputId": "exec:vct_in_macos_battery",
     "_raw": "{\"charge_percent\":80,\"power_source\":\"AC\",\"charging_state\":\"unknown\",\"cycle_count\":361,\"max_capacity\":100,\"design_capacity\":0,\"current_capacity\":80,\"temperature\":0,\"voltage\":12121}"
   }
 ]

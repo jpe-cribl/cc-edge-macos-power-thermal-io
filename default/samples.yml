@@ -1,10 +1,10 @@
-macos_thermal:
-  id: macos_thermal
-  sampleName: macos_thermal.json
+vct_macos_thermal:
+  id: vct_macos_thermal
+  sampleName: vct_macos_thermal.json
   description: pmset thermal output from a reference Mac.
   numEvents: 10
-macos_battery:
-  id: macos_battery
-  sampleName: macos_battery.json
+vct_macos_battery:
+  id: vct_macos_battery
+  sampleName: vct_macos_battery.json
   description: Battery output from a reference Mac.
   numEvents: 10

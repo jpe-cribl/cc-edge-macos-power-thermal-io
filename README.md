@@ -31,23 +31,23 @@ Mac.
 
 ## How to use
 
-1. Create an Exec Source for each command below. Paste the command from the
-   file in `default/exec/`.
+1. Create an Exec Source for each command below, with the Source ID in the
+   table. Paste the command from the file in `default/exec/`.
 2. On each Source, add a field named `datatype` with the value in the table.
 3. Send the Sources to this Pack with QuickConnect or a Route.
 4. Commit, deploy, and check the events in a live capture.
 
-| Source | Command file | `datatype` | Suggested interval |
+| Source ID | Command file | `datatype` | Suggested interval |
 | --- | --- | --- | --- |
-| Battery | `macos-battery.cmd` | `macos_battery` | 300 seconds |
-| Thermal | `macos-thermal.cmd` | `macos_thermal` | 60 seconds |
+| `vct_in_macos_battery` | `macos-battery.cmd` | `macos_battery` | 300 seconds |
+| `vct_in_macos_thermal` | `macos-thermal.cmd` | `macos_thermal` | 60 seconds |
 
 ## What you get
 
 | Pipeline | What it adds |
 | --- | --- |
-| `macos_battery` | Charge, power source, cycle count, capacity and health |
-| `macos_thermal` | The output of `pmset -g therm` |
+| `vct_macos_battery` | Charge, power source, cycle count, capacity and health |
+| `vct_macos_thermal` | The output of `pmset -g therm` |
 
 The battery Pipeline adds `battery_health_percent`. Below 80 percent it also
 adds `anomaly` and `anomaly_reason`.
