@@ -18,7 +18,7 @@ routes:
     final: true
     disabled: false
     pipeline: vct_macos_battery
-    description: "macOS battery state, charge, cycle count, and capacity (pmset and ioreg) from the exec source"
+    description: Battery charge, cycle count and health
     enableOutputExpression: false
     targetContext: group
     filter: "datatype=='macos_battery'"
