@@ -1,93 +1,138 @@
-# visicore-edge-the-mac-pack-power-io
+# VisiCore - The Mac Pack Extension (Power)
 
-Cribl Edge pack for macOS power, battery, macmon, wired memory, and thermal
-telemetry. It holds five pipelines and the exec command text for their five
-exec sources.
+[![PR checks][badge-ci]][ci] [![Release][badge-release]][release-wf]
+[![Latest release][badge-latest]][latest] [![License][badge-license]][license]
 
-## Installation
+**Mac battery and thermal pressure telemetry for Cribl Edge.**
 
-Build the `.crbl` archive from a checkout with the shared build script in
-`jpe-cribl/.github`, the same script the release workflow and the shared pack
-test harness use:
+This extension adds two Pipelines to a Cribl Edge Node on macOS. They shape
+battery and thermal samples from two Exec Sources that you create. It works
+beside [VisiCore - The Mac Pack][core].
 
-```sh
-git clone --depth 1 --branch v0 https://github.com/jpe-cribl/.github.git .gh-shared
-REPO_NAME=visicore-edge-the-mac-pack-power-io TAG_NAME=v0.2.0 bash .gh-shared/scripts/build-crbl.sh
-```
+Exec Sources run commands, so this extension ships on GitHub only. It is
+not in the Cribl Packs Dispensary.
 
-The script writes `/tmp/visicore-edge-the-mac-pack-power-io-v0.2.0.crbl`. Upload the
-archive to Cribl Edge as a pack, from the Cribl UI or the packs API.
+## Who should use it
 
-## Usage
+Use it to watch battery health on Mac laptops and thermal pressure on any
+Mac.
 
-Each exec source in the Edge deployment connects to one pipeline by pipeline
-id. The pack's routes match a source by `__inputId`, using the input ids below.
+## Before you install
 
-- `macos_powermetrics`: exec input `exec:in_macos_powermetrics`, index
-  `mac_perf`, datatype `macos_powermetrics`. One powermetrics sample as
-  JSON.
-- `macos_wired_memory`: exec input `exec:in_macos_wired_memory`, index
-  `mac_perf`, datatype `macos_wired_memory`. Wired bytes, the GPU wired
-  ceiling, and the wired ratio.
-- `macos_thermal`: exec input `exec:in_macos_thermal`, index `os`, datatype
-  `macos_thermal`. The output of `pmset -g therm`.
-- `macos_battery`: exec input `exec:in_macos_battery`, index `os`, datatype
-  `macos_battery`. Battery state, charge, cycle count, capacity, and
-  temperature from pmset and ioreg, plus the derived battery health percent.
-- `macos_macmon`: exec input `exec:in_macos_macmon`, index `mac_perf`,
-  datatype `macos_macmon`. GPU frequency and utilization, per-rail
-  power, temperatures, and RAM, published as metrics.
+- Cribl Edge 4.16 or later on macOS.
+- Permission to create Exec Sources on the Edge Node.
 
-Each pipeline sets its own constant `index` and `sourcetype`. The battery
-pipeline also adds `battery_health_percent`, and below 80 percent it adds
-`anomaly` and `anomaly_reason`. The macmon pipeline flattens its nested
-temperature, memory, and GPU fields, and publishes them as metrics.
+## Install
 
-The exec command text for every exec source lives in `default/exec/`:
+1. Download the latest `.crbl` file from the [releases page][latest].
+2. In Cribl Edge, open **Processing → Packs**, select **Add Pack**, then
+   **Import from file**, and choose the file.
+3. Commit and deploy.
 
-- `default/exec/macos-powermetrics.cmd`
-- `default/exec/macos-wired-memory.cmd`
-- `default/exec/macos-thermal.cmd`
-- `default/exec/macos-battery.cmd`
-- `default/exec/macos-macmon.cmd`
+## How to use
 
-Each file holds the exact command string with no trailing newline.
+1. Create an Exec Source for each command below. Paste the command from the
+   file in `default/exec/`.
+2. On each Source, add a field named `datatype` with the value in the table.
+3. Send the Sources to this Pack with QuickConnect or a Route.
+4. Commit, deploy, and check the events in a live capture.
 
-powermetrics requires root.
+| Source | Command file | `datatype` | Suggested interval |
+| --- | --- | --- | --- |
+| Battery | `macos-battery.cmd` | `macos_battery` | 300 seconds |
+| Thermal | `macos-thermal.cmd` | `macos_thermal` | 60 seconds |
 
-## Testing
+## What you get
 
-Fixtures sit in `tests/fixtures/<pipeline>/`. Each `<case>.json` is an input
-event array, and an optional `<case>.expected.json` is a partial-match
-expectation for the output.
+| Pipeline | What it adds |
+| --- | --- |
+| `macos_battery` | Charge, power source, cycle count, capacity and health |
+| `macos_thermal` | The output of `pmset -g therm` |
 
-The Vitest harness runs the pipelines against a Cribl instance on
-`localhost:9000` (admin/admin). The CI workflow starts one as a service
-container.
+The battery Pipeline adds `battery_health_percent`. Below 80 percent it also
+adds `anomaly` and `anomaly_reason`.
 
-```sh
-cd tests && pnpm install && pnpm run test
-```
+## Routes and fields
 
-The structure validator needs `jq` and `yq`:
+Each Route matches one `datatype` and sends events to the Pipeline with the
+same name. Every Pipeline sets these fields:
 
-```sh
-PACK_TYPE=edge ./scripts/validate-pack-structure.sh
-```
+- `sourcetype`: kept if the Source sets it, otherwise copied from `datatype`.
+- `index`: the `vct_index_health` Pack variable, `os` by default.
+- `metadata.version`: `1.10.0`, the OCSF version.
+- `metadata.product`: `macOS` by `Apple`.
+- `device.os`: `macOS`, with OCSF type ID 300.
 
-## Contributing
+Existing values are never overwritten, except `index`.
 
-Open a pull request against `main`. The CI gate and the pack test workflow must
-pass before merge.
+## Permissions
+
+The commands read `pmset` and `ioreg` and need no extra macOS permissions.
+
+## Known limitations
+
+- Macs without a battery report zeros in the battery fields.
+
+## Upgrades
+
+### From v0.2.0
+
+macmon and wired memory moved to the [GPU extension][gpu]. powermetrics was
+removed, because macmon reports the same power rails in a much smaller event.
+
+1. Install the GPU extension and move your macmon and wired memory Exec
+   Sources to it.
+2. Turn off any powermetrics Exec Source.
+3. Install this version over the old one, then commit and deploy.
+
+## Release versions
+
+| Version | Changes |
+| --- | --- |
+| 0.3.0 | macmon and wired memory moved to GPU. powermetrics removed. OCSF. |
+| 0.2.0 | Added battery and macmon. |
+| 0.1.0 | First release. |
+
+Full notes are in the [changelog][changelog].
+
+## Sample events
+
+The Pack ships one sample file for each Pipeline, captured on a reference
+Mac. Every event is dated 2026-12-31.
+
+## Author
+
+VisiCore Tech - <CriblPacks@VisiCoreTech.com>
+
+## Support
+
+### Community Built
+
+This pack is provided as a community contribution by VisiCore Tech and is
+supported on a best-effort basis. It does not carry an official support
+commitment from Cribl.
+
+## Contributing to the Pack
+
+To report an issue, request an enhancement, or contribute, please open an
+issue or pull request in the [GitHub repository][repo], or connect with
+**VisiCore Tech** on [Cribl Community Slack][slack] or at
+<CriblPacks@VisiCoreTech.com>.
 
 ## License
 
-No license file has been added to this repository yet.
+This pack is licensed under the [Apache License 2.0][license].
 
-## Release Notes
-
-### v0.1.0 (unreleased)
-
-- Initial pack: `macos_powermetrics`, `macos_wired_memory`, `macos_thermal`,
-  `macos_battery`, and `macos_macmon` pipelines, with the exec command text for
-  each exec source.
+[core]: https://github.com/jpe-cribl/cc-edge-the-mac-pack-io
+[gpu]: https://github.com/vct-cribl/cc-edge-the-mac-pack-gpu-io/releases
+[repo]: https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io
+[changelog]: https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/blob/main/CHANGELOG.md
+[slack]: https://cribl-community.slack.com
+[badge-ci]: https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/actions/workflows/ci-gate.yml/badge.svg?branch=main
+[ci]: https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/actions/workflows/ci-gate.yml
+[badge-release]: https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/actions/workflows/release.yml/badge.svg
+[release-wf]: https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/actions/workflows/release.yml
+[badge-latest]: https://img.shields.io/github/v/release/jpe-cribl/cc-edge-macos-power-thermal-io
+[latest]: https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/releases/latest
+[badge-license]: https://img.shields.io/github/license/jpe-cribl/cc-edge-macos-power-thermal-io
+[license]: https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/blob/main/LICENSE

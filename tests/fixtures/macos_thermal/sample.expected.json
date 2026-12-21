@@ -2,6 +2,19 @@
   {
     "index": "os",
     "datatype": "macos_thermal",
-    "sourcetype": "macos_thermal"
+    "sourcetype": "macos_thermal",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "macOS",
+        "vendor_name": "Apple"
+      }
+    },
+    "device": {
+      "os": {
+        "name": "macOS",
+        "type_id": 300
+      }
+    }
   }
 ]

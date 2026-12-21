@@ -1,0 +1,5 @@
+vct_index_health:
+  lib: custom
+  description: Index for macOS battery and thermal events.
+  type: string
+  value: "'os'"

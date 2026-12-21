@@ -2,6 +2,15 @@
 
 Release history for this pack. Newest first.
 
+## v0.3.0
+
+- macmon and wired memory moved to the GPU extension.
+- powermetrics removed: its events were too large for Cribl Edge to keep whole,
+  and macmon in the GPU extension reports the same power rails.
+- OCSF 1.10.0 `metadata` and `device.os` fields on every event.
+- The index comes from the `vct_index_health` Pack variable, default `os`.
+- Real sample events for each Pipeline, and the Apache 2.0 license.
+
 ## v0.2.0
 
 - `macos_battery` pipeline: index `os`, sourcetype `macos:power:battery`, a
