@@ -19,7 +19,8 @@ Mac.
 
 ## Before you install
 
-- Cribl Edge 4.16 or later on macOS.
+- Cribl Edge on macOS. The minimum version is
+  `minLogStreamVersion` in [package.json](package.json).
 
 ## Install
 
@@ -56,7 +57,7 @@ Pipeline sets these fields:
 
 - `sourcetype`: kept if the Source sets it, otherwise copied from `datatype`.
 - `index`: the `vct_index_health` Pack variable, `os` by default.
-- `metadata.version`: `1.10.0`, the OCSF version.
+- `metadata.version`: the OCSF version.
 - `metadata.product`: `macOS` by `Apple`.
 - `device.os`: `macOS`, with OCSF type ID 300.
 
