@@ -10,7 +10,7 @@ Release history for this pack. Newest first.
 - macmon and wired memory moved to the GPU extension.
 - powermetrics removed: its events were too large for Cribl Edge to keep whole,
   and macmon in the GPU extension reports the same power rails.
-- OCSF 1.10.0 `metadata` and `device.os` fields on every event.
+- OCSF `metadata` and `device.os` fields on every event.
 - The index comes from the `vct_index_health` Pack variable, default `os`.
 - Battery fields come from `system_profiler` and match System Settings. The
   `anomaly` fields are replaced by Apple's own `battery_condition`.

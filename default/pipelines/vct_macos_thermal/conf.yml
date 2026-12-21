@@ -13,7 +13,7 @@ functions:
     conf:
       comment: Thermal events retain or default sourcetype from datatype and use the vct_index_health index.
   - id: eval
-    description: Sets the health index, defaults sourcetype to datatype, and adds OCSF 1.10.0 metadata for thermal events.
+    description: Sets the health index, defaults sourcetype to datatype, and adds OCSF metadata for thermal events.
     filter: "true"
     disabled: false
     conf:
