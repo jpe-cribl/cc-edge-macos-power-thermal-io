@@ -4,14 +4,16 @@ Release history for this pack. Newest first.
 
 ## v0.3.0
 
-- Pipelines are `vct_macos_battery` and `vct_macos_thermal`; suggested Exec
-  Source IDs are `vct_in_macos_battery` and `vct_in_macos_thermal`.
+- The Pack has its own Sources, `vct_in_macos_battery` and
+  `vct_in_macos_thermal`. Each runs one plain macOS command.
+- Pipelines are `vct_macos_battery` and `vct_macos_thermal`.
 - macmon and wired memory moved to the GPU extension.
 - powermetrics removed: its events were too large for Cribl Edge to keep whole,
   and macmon in the GPU extension reports the same power rails.
 - OCSF 1.10.0 `metadata` and `device.os` fields on every event.
 - The index comes from the `vct_index_health` Pack variable, default `os`.
-- Battery health works on Apple silicon and macOS 27, and needs no event breaker.
+- Battery fields come from `system_profiler` and match System Settings. The
+  `anomaly` fields are replaced by Apple's own `battery_condition`.
 - Real sample events for each Pipeline, and the Apache 2.0 license.
 
 ## v0.2.0

@@ -1,1 +1,0 @@
-pmset -g therm

@@ -5,9 +5,9 @@
 
 **Mac battery and thermal pressure telemetry for Cribl Edge.**
 
-This extension adds two Pipelines to a Cribl Edge Node on macOS. They shape
-battery and thermal samples from two Exec Sources that you create. It works
-beside [VisiCore - The Mac Pack][core].
+This extension adds two Sources to a Cribl Edge Node on macOS. Each runs one
+standard macOS command, and both ship turned off. It works beside
+[VisiCore - The Mac Pack][core].
 
 Exec Sources run commands, so this extension ships on GitHub only. It is
 not in the Cribl Packs Dispensary.
@@ -20,7 +20,6 @@ Mac.
 ## Before you install
 
 - Cribl Edge 4.16 or later on macOS.
-- Permission to create Exec Sources on the Edge Node.
 
 ## Install
 
@@ -31,26 +30,24 @@ Mac.
 
 ## How to use
 
-1. Create an Exec Source for each command below, with the Source ID in the
-   table. Paste the command from the file in `default/exec/`.
-2. On each Source, add a field named `datatype` with the value in the table.
-3. Send the Sources to this Pack with QuickConnect or a Route.
-4. Commit, deploy, and check the events in a live capture.
+1. Open the Pack's **Sources** and turn on the ones you need.
+2. Commit and deploy.
+3. Open **Live Data** for each Source and check that events arrive.
 
-| Source ID | Command file | `datatype` | Suggested interval |
-| --- | --- | --- | --- |
-| `vct_in_macos_battery` | `macos-battery.cmd` | `macos_battery` | 300 seconds |
-| `vct_in_macos_thermal` | `macos-thermal.cmd` | `macos_thermal` | 60 seconds |
+| Source | Command | Every |
+| --- | --- | --- |
+| `vct_in_macos_battery` | `system_profiler -json SPPowerDataType` | 300 s |
+| `vct_in_macos_thermal` | `pmset -g therm` | 60 s |
 
 ## What you get
 
 | Pipeline | What it adds |
 | --- | --- |
-| `vct_macos_battery` | Charge, power source, cycle count, capacity and health |
-| `vct_macos_thermal` | The output of `pmset -g therm` |
+| `vct_macos_battery` | `battery_charge_percent`, `battery_charging`, `battery_cycle_count`, `battery_health_percent` and `battery_condition` |
+| `vct_macos_thermal` | Nothing. The command's output stays as it is in `_raw`. |
 
-The battery Pipeline adds `battery_health_percent`. Below 80 percent it also
-adds `anomaly` and `anomaly_reason`.
+`battery_health_percent` is the Maximum Capacity in System Settings.
+`battery_condition` is Apple's own verdict, such as `Good`.
 
 ## Routes and fields
 
@@ -67,13 +64,12 @@ Existing values are never overwritten, except `index`.
 
 ## Permissions
 
-The commands read `pmset` and `ioreg` and need no extra macOS permissions.
+The commands need no extra macOS permissions.
 
 ## Known limitations
 
-- Macs without a battery report zeros in the battery fields.
-- macOS 27 does not report the battery temperature, so `temperature` is 0.
-- `battery_health_percent` can differ a little from System Settings.
+- Macs without a battery have no battery fields.
+- Battery events include the battery's serial number in `_raw`.
 
 ## Upgrades
 
@@ -82,16 +78,18 @@ The commands read `pmset` and `ioreg` and need no extra macOS permissions.
 macmon and wired memory moved to the [GPU extension][gpu]. powermetrics was
 removed, because macmon reports the same power rails in a much smaller event.
 
-1. Install the GPU extension and move your macmon and wired memory Exec
-   Sources to it.
-2. Turn off any powermetrics Exec Source.
-3. Install this version over the old one, then commit and deploy.
+The Pack now has its own Sources, and the battery fields have new names. The
+`anomaly` fields are gone: use `battery_condition`.
+
+1. Turn off the Exec Sources that you created for the old version.
+2. Install this version, and the GPU extension if you need it.
+3. Turn on the new Sources, then commit and deploy.
 
 ## Release versions
 
 | Version | Changes |
 | --- | --- |
-| 0.3.0 | macmon and wired memory moved to GPU. powermetrics removed. OCSF. |
+| 0.3.0 | Own Sources with plain commands. macmon and wired memory moved to GPU. powermetrics removed. OCSF. |
 | 0.2.0 | Added battery and macmon. |
 | 0.1.0 | First release. |
 
@@ -101,7 +99,7 @@ Full notes are in the [changelog][changelog].
 
 The Pack ships one sample file for each Pipeline. Each event is a capture
 from its Source on a reference Mac, before any Pipeline. Only the host name,
-dates, and the `__metadata` field were changed.
+serial number, dates, and the `__metadata` field were changed.
 
 ## Author
 

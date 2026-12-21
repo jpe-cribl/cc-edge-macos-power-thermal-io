@@ -4,8 +4,7 @@ groups: {}
 asyncFuncTimeout: 1000
 description: >-
   Sets the event index and defaults sourcetype to datatype for battery events,
-  derives battery health percent from max and design capacity, and flags
-  health below 80 percent. The index comes from the vct_index_health Pack variable (default os).
+  and names the charge, cycle count, and health readings. The index comes from the vct_index_health Pack variable (default os).
 functions:
   - id: comment
     description: Documents the battery pipeline's datatype, sourcetype, and index behavior.
@@ -14,13 +13,14 @@ functions:
     conf:
       comment: Battery events retain or default sourcetype from datatype and use the vct_index_health index.
   - id: serde
-    description: Reads the fields from the battery JSON in _raw.
+    description: Reads the JSON in _raw.
     filter: "true"
     disabled: false
     conf:
       mode: extract
       type: json
       srcField: _raw
+      dstField: __power
   - id: eval
     description: Sets the health index, defaults sourcetype to datatype, and adds OCSF 1.10.0 metadata for battery events.
     filter: "true"
@@ -38,21 +38,22 @@ functions:
           value: >-
             Object.assign({}, device, { os: Object.assign({ name: 'macOS', type_id: 300 }, device && device.os) })
   - id: eval
-    description: Derives battery health percent from maximum and design capacity.
-    filter: "true"
+    description: Names the battery readings. Macs without a battery have no battery entry.
+    filter: __power.SPPowerDataType[0]._name == 'spbattery_information'
     disabled: false
     conf:
       add:
+        - name: __charge
+          value: __power.SPPowerDataType[0].sppower_battery_charge_info
+        - name: __health
+          value: __power.SPPowerDataType[0].sppower_battery_health_info
+        - name: battery_charge_percent
+          value: __charge.sppower_battery_state_of_charge
+        - name: battery_charging
+          value: __charge.sppower_battery_is_charging == 'TRUE'
+        - name: battery_cycle_count
+          value: __health.sppower_battery_cycle_count
         - name: battery_health_percent
-          value: "design_capacity > 0 ? Math.round(max_capacity / design_capacity * 1000) / 10 : undefined"
-  - id: eval
-    description: Flags battery events below 80 percent health with anomaly fields.
-    filter: "true"
-    disabled: false
-    conf:
-      add:
-        # Set only when health is below 80 percent; otherwise both fields stay unset.
-        - name: anomaly
-          value: "(battery_health_percent !== undefined && battery_health_percent < 80) ? true : undefined"
-        - name: anomaly_reason
-          value: "(battery_health_percent !== undefined && battery_health_percent < 80) ? 'battery_health_degraded' : undefined"
+          value: Number(__health.sppower_battery_health_maximum_capacity.replace('%', ''))
+        - name: battery_condition
+          value: __health.sppower_battery_health

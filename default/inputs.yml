@@ -1,3 +1,33 @@
-# This pack ships no sources. Exec sources in the Edge deployment connect to
-# the pipelines in default/pipelines/ by pipeline id.
-inputs: {}
+inputs:
+  vct_in_macos_battery:
+    type: exec
+    description: Collects battery charge, cycle count, and condition.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    command: /usr/sbin/system_profiler -json SPPowerDataType
+    scheduleType: interval
+    interval: 300
+    retries: 3
+    breakerRulesets:
+      - Cribl - Do Not Break Ruleset
+    metadata:
+      - name: datatype
+        value: "'macos_battery'"
+  vct_in_macos_thermal:
+    type: exec
+    description: Collects the thermal pressure level.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    command: /usr/bin/pmset -g therm
+    scheduleType: interval
+    interval: 60
+    retries: 3
+    breakerRulesets:
+      - Cribl - Do Not Break Ruleset
+    metadata:
+      - name: datatype
+        value: "'macos_thermal'"
