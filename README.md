@@ -51,8 +51,8 @@ Mac.
 
 ## Routes and fields
 
-Each Route matches one `datatype` and sends events to the Pipeline with the
-same name. Every Pipeline sets these fields:
+Each Route and Pipeline is named `vct_` plus the `datatype` it handles. Every
+Pipeline sets these fields:
 
 - `sourcetype`: kept if the Source sets it, otherwise copied from `datatype`.
 - `index`: the `vct_index_health` Pack variable, `os` by default.
