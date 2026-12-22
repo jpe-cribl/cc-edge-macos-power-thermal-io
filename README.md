@@ -109,9 +109,10 @@ The Pack ships one sample file for each Pipeline. Each event is a capture
 from its Source on a reference Mac, before any Pipeline. Only the host name,
 serial number, dates, and the `__metadata` field were changed.
 
-## Author
+## Authors
 
-VisiCore Tech - <CriblPacks@VisiCoreTech.com>
+- Jacob P Evans - <jevans@visicoretech.com>
+- VisiCore Tech - <CriblPacks@VisiCoreTech.com>
 
 ## Support
 
