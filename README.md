@@ -45,7 +45,7 @@ Mac.
 | Pipeline | What it adds |
 | --- | --- |
 | `vct_macos_battery` | `battery_charge_percent`, `battery_charging`, `battery_cycle_count`, `battery_health_percent` and `battery_condition` |
-| `vct_macos_thermal` | Nothing. The command's output stays as it is in `_raw`. |
+| `vct_macos_thermal` | Only the fields in the next section. The readings stay in `_raw`. |
 
 `battery_health_percent` is the Maximum Capacity in System Settings.
 `battery_condition` is Apple's own verdict, such as `Good`.
@@ -74,7 +74,7 @@ The commands need no extra macOS permissions.
 
 ## Upgrades
 
-### From v0.2.0
+### From an older version
 
 macmon and wired memory moved to the [GPU extension][gpu]. powermetrics was
 removed, because macmon reports the same power rails in a much smaller event.
