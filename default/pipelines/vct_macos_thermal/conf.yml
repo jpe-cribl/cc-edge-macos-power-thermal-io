@@ -2,14 +2,15 @@ output: default
 streamtags: []
 groups: {}
 asyncFuncTimeout: 1000
-description: Adds OCSF macOS metadata to thermal pressure events.
+description: Adds OCSF macOS metadata to thermal events.
 functions:
   - id: comment
-    description: Adds OCSF macOS metadata to thermal pressure events.
+    description: Adds OCSF macOS metadata to thermal events.
     filter: "true"
     disabled: false
     conf:
-      comment: Adds OCSF macOS metadata to thermal pressure events.
+      comment: >-
+        Handles thermal reports from pmset. Adds the OCSF version, product, and operating system without replacing existing values. Optionally sets the Splunk sourcetype and index. The report in _raw stays as collected.
   - id: eval
     description: Adds OCSF macOS and product metadata without overwriting existing values.
     filter: "true"
