@@ -26,7 +26,7 @@ Destination.
 
 ## Sources
 
-| Source | Command | Runs by default |
+| Source | Command | Default interval |
 | --- | --- | --- |
 | `vct_in_macos_battery` | `system_profiler -json SPPowerDataType` | Every 300 seconds |
 | `vct_in_macos_thermal` | `pmset -g therm` | Every 60 seconds |
