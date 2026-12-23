@@ -5,7 +5,7 @@ vct_datatype_macos_battery:
   value: "'macos_battery'"
 vct_datatype_macos_thermal:
   lib: custom
-  description: The datatype of the thermal pressure events. Change it to any name you like.
+  description: The datatype of the thermal events. Change it to any name you like.
   type: string
   value: "'macos_thermal'"
 vct_enable_splunk_fields:
@@ -15,6 +15,6 @@ vct_enable_splunk_fields:
   value: "false"
 vct_index_health:
   lib: custom
-  description: For Splunk only. The index for battery and thermal pressure events.
+  description: For Splunk only. The index for battery and thermal events.
   type: string
   value: "'os'"

@@ -7,7 +7,7 @@ routes:
     final: true
     disabled: false
     pipeline: vct_macos_thermal
-    description: "macOS thermal pressure levels (pmset -g therm) from the exec source"
+    description: "Thermal conditions that affect CPU speed"
     enableOutputExpression: false
     targetContext: group
     filter: datatype==C.vars.vct_datatype_macos_thermal
