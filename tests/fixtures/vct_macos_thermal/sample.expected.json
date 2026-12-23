@@ -1,8 +1,6 @@
 [
   {
-    "index": "os",
     "datatype": "macos_thermal",
-    "sourcetype": "macos_thermal",
     "metadata": {
       "version": "1.10.0",
       "product": {

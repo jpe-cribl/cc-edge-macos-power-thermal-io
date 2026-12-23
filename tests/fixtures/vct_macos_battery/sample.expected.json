@@ -1,8 +1,6 @@
 [
   {
-    "index": "os",
     "datatype": "macos_battery",
-    "sourcetype": "macos_battery",
     "battery_charge_percent": 87,
     "battery_charging": true,
     "battery_cycle_count": 968,
@@ -23,9 +21,7 @@
     }
   },
   {
-    "index": "os",
     "datatype": "macos_battery",
-    "sourcetype": "macos_battery",
     "metadata": {
       "version": "1.10.0",
       "product": {

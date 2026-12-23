@@ -14,7 +14,7 @@ inputs:
       - Cribl - Do Not Break Ruleset
     metadata:
       - name: datatype
-        value: "'macos_battery'"
+        value: C.vars.vct_datatype_macos_battery
   vct_in_macos_thermal:
     type: exec
     description: Collects the thermal pressure level.
@@ -30,4 +30,4 @@ inputs:
       - Cribl - Do Not Break Ruleset
     metadata:
       - name: datatype
-        value: "'macos_thermal'"
+        value: C.vars.vct_datatype_macos_thermal
