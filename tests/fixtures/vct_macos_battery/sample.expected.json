@@ -1,0 +1,43 @@
+[
+  {
+    "index": "os",
+    "datatype": "macos_battery",
+    "sourcetype": "macos_battery",
+    "battery_charge_percent": 87,
+    "battery_charging": true,
+    "battery_cycle_count": 968,
+    "battery_health_percent": 76,
+    "battery_condition": "Check Battery",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "macOS",
+        "vendor_name": "Apple"
+      }
+    },
+    "device": {
+      "os": {
+        "name": "macOS",
+        "type_id": 300
+      }
+    }
+  },
+  {
+    "index": "os",
+    "datatype": "macos_battery",
+    "sourcetype": "macos_battery",
+    "metadata": {
+      "version": "1.10.0",
+      "product": {
+        "name": "macOS",
+        "vendor_name": "Apple"
+      }
+    },
+    "device": {
+      "os": {
+        "name": "macOS",
+        "type_id": 300
+      }
+    }
+  }
+]
