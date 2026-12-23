@@ -17,7 +17,7 @@ inputs:
         value: C.vars.vct_datatype_macos_battery
   vct_in_macos_thermal:
     type: exec
-    description: Collects the thermal pressure level.
+    description: Collects thermal conditions that affect CPU speed.
     disabled: true
     sendToRoutes: true
     pqEnabled: false

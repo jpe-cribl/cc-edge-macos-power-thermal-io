@@ -9,7 +9,8 @@ functions:
     filter: "true"
     disabled: false
     conf:
-      comment: Adds OCSF macOS metadata to battery events and names the charge, cycle count, and health readings.
+      comment: >-
+        Handles battery reports from system_profiler. Reads the JSON in _raw and names the charge, charging state, cycle count, health, and condition. Adds the OCSF version, product, and operating system without replacing existing values. Optionally sets the Splunk sourcetype and index. The report in _raw stays as collected.
   - id: serde
     description: Reads the JSON in _raw.
     filter: "true"
@@ -33,7 +34,7 @@ functions:
             Object.assign({}, device, { os: Object.assign({ name: 'macOS', type_id: 300 }, device && device.os) })
   - id: eval
     description: Names the battery readings. Macs without a battery have no battery entry.
-    filter: __power.SPPowerDataType[0]._name == 'spbattery_information'
+    filter: __power?.SPPowerDataType?.[0]?._name == 'spbattery_information'
     disabled: false
     conf:
       add:
@@ -42,15 +43,15 @@ functions:
         - name: __health
           value: __power.SPPowerDataType[0].sppower_battery_health_info
         - name: battery_charge_percent
-          value: __charge.sppower_battery_state_of_charge
+          value: __charge?.sppower_battery_state_of_charge
         - name: battery_charging
-          value: __charge.sppower_battery_is_charging == 'TRUE'
+          value: __charge?.sppower_battery_is_charging == 'TRUE'
         - name: battery_cycle_count
-          value: __health.sppower_battery_cycle_count
+          value: __health?.sppower_battery_cycle_count
         - name: battery_health_percent
-          value: Number(__health.sppower_battery_health_maximum_capacity.replace('%', ''))
+          value: "__health?.sppower_battery_health_maximum_capacity ? Number(__health.sppower_battery_health_maximum_capacity.replace('%', '')) : undefined"
         - name: battery_condition
-          value: __health.sppower_battery_health
+          value: __health?.sppower_battery_health
   - id: eval
     description: Sets sourcetype and index for Splunk. Off unless vct_enable_splunk_fields is true.
     filter: C.vars.vct_enable_splunk_fields
