@@ -2,16 +2,14 @@ output: default
 streamtags: []
 groups: {}
 asyncFuncTimeout: 1000
-description: >-
-  Sets the event index and defaults sourcetype to datatype for battery events,
-  and names the charge, cycle count, and health readings. The index comes from the vct_index_health Pack variable (default os).
+description: Adds OCSF macOS metadata to battery events and names the charge, cycle count, and health readings.
 functions:
   - id: comment
-    description: Documents the battery pipeline's datatype, sourcetype, and index behavior.
+    description: Adds OCSF macOS metadata to battery events and names the charge, cycle count, and health readings.
     filter: "true"
     disabled: false
     conf:
-      comment: Battery events retain or default sourcetype from datatype and use the vct_index_health index.
+      comment: Adds OCSF macOS metadata to battery events and names the charge, cycle count, and health readings.
   - id: serde
     description: Reads the JSON in _raw.
     filter: "true"
@@ -22,15 +20,11 @@ functions:
       srcField: _raw
       dstField: __power
   - id: eval
-    description: Sets the health index, defaults sourcetype to datatype, and adds OCSF metadata for battery events.
+    description: Adds OCSF macOS and product metadata without overwriting existing values.
     filter: "true"
     disabled: false
     conf:
       add:
-        - name: index
-          value: C.vars.vct_index_health
-        - name: sourcetype
-          value: sourcetype || datatype
         - name: metadata
           value: >-
             Object.assign({ version: '1.10.0' }, metadata, { product: Object.assign({ name: 'macOS', vendor_name: 'Apple' }, metadata && metadata.product) })
@@ -57,3 +51,13 @@ functions:
           value: Number(__health.sppower_battery_health_maximum_capacity.replace('%', ''))
         - name: battery_condition
           value: __health.sppower_battery_health
+  - id: eval
+    description: Sets sourcetype and index for Splunk. Off unless vct_enable_splunk_fields is true.
+    filter: C.vars.vct_enable_splunk_fields
+    disabled: false
+    conf:
+      add:
+        - name: sourcetype
+          value: datatype
+        - name: index
+          value: C.vars.vct_index_health

@@ -10,7 +10,7 @@ routes:
     description: "macOS thermal pressure levels (pmset -g therm) from the exec source"
     enableOutputExpression: false
     targetContext: group
-    filter: "datatype=='macos_thermal'"
+    filter: datatype==C.vars.vct_datatype_macos_thermal
     clones: []
     output: __group
   - id: vct_macos_battery
@@ -21,7 +21,7 @@ routes:
     description: Battery charge, cycle count and health
     enableOutputExpression: false
     targetContext: group
-    filter: "datatype=='macos_battery'"
+    filter: datatype==C.vars.vct_datatype_macos_battery
     clones: []
     output: __group
   - id: default
